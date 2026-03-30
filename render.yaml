@@ -1,0 +1,26 @@
+# render.yaml — place in repo root
+# Bug #6 fixed: persistent disk mounts /data so clamkabot.db survives restarts.
+services:
+  - type: web
+    name: clamkabot-api
+    runtime: python
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: SECRET_KEY
+        sync: false
+      - key: MAX_ROWS
+        value: "1000"
+      - key: QUERY_TIMEOUT
+        value: "5"
+      - key: DB_PATH
+        value: "/data/clamkabot.db"
+      - key: CORS_ORIGINS
+        value: "https://clamkabot.vercel.app,http://localhost:5173"
+    disk:
+      name: clamkabot-db-disk
+      mountPath: /data
+      sizeGB: 1

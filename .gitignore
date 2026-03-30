@@ -1,0 +1,20 @@
+# Backend
+backend/.env
+backend/*.db
+backend/__pycache__/
+backend/uploads/
+**/*.pyc
+.venv/
+venv/
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.env.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
